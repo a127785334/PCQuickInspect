@@ -1,0 +1,17 @@
+# .NET / Visual Studio 建置暫存
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+
+# 可攜版輸出（執行 Build_Release.bat 即可重新產生）
+Release_Portable/
+
+# Windows 系統雜檔
+Thumbs.db
+Desktop.ini
+*.log

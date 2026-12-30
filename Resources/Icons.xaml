@@ -1,0 +1,163 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 處理器 CPU -->
+    <Geometry x:Key="IconCpu">
+        M9,3 V5 M12,3 V5 M15,3 V5
+        M9,19 V21 M12,19 V21 M15,19 V21
+        M3,9 H5 M3,12 H5 M3,15 H5
+        M19,9 H21 M19,12 H21 M19,15 H21
+        M7,5 H17 A2,2 0 0 1 19,7 V17 A2,2 0 0 1 17,19 H7 A2,2 0 0 1 5,17 V7 A2,2 0 0 1 7,5 Z
+        M9,9 H15 V15 H9 Z
+    </Geometry>
+
+    <!-- 記憶體 RAM -->
+    <Geometry x:Key="IconRam">
+        M3,7 A1.5,1.5 0 0 1 4.5,5.5 H19.5 A1.5,1.5 0 0 1 21,7 V15 A1.5,1.5 0 0 1 19.5,16.5 H13.5 L12.8,15 H11.2 L10.5,16.5 H4.5 A1.5,1.5 0 0 1 3,15 Z
+        M6,9 H8.5 V13 H6 Z
+        M10.75,9 H13.25 V13 H10.75 Z
+        M15.5,9 H18 V13 H15.5 Z
+        M5,16.5 V19 M7.5,16.5 V19 M10,16.5 V19 M14,16.5 V19 M16.5,16.5 V19 M19,16.5 V19
+    </Geometry>
+
+    <!-- 顯示卡 GPU -->
+    <Geometry x:Key="IconGpu">
+        M2,6 H4 V18 M4,7 H20 A2,2 0 0 1 22,9 V15 A2,2 0 0 1 20,17 H4
+        M10,12 A2.4,2.4 0 1 0 10.01,12 Z
+        M16.8,12 A2.4,2.4 0 1 0 16.81,12 Z
+        M7,17 V19.5 H14 V17
+    </Geometry>
+
+    <!-- 儲存裝置 SSD -->
+    <Geometry x:Key="IconSsd">
+        M4,5 A2,2 0 0 1 6,3 H18 A2,2 0 0 1 20,5 V19 A2,2 0 0 1 18,21 H6 A2,2 0 0 1 4,19 Z
+        M7.5,7 H16.5 V12.5 H7.5 Z
+        M7.5,16.5 H12.5
+        M16.2,16.5 A0.8,0.8 0 1 0 16.21,16.5 Z
+    </Geometry>
+
+    <!-- 主機板 / BIOS -->
+    <Geometry x:Key="IconBoard">
+        M4,4 H20 A1.5,1.5 0 0 1 21.5,5.5 V18.5 A1.5,1.5 0 0 1 20,20 H4 A1.5,1.5 0 0 1 2.5,18.5 V5.5 A1.5,1.5 0 0 1 4,4 Z
+        M6,7 H11 V12 H6 Z
+        M14,7 H18.5 M14,9.5 H18.5 M14,12 H18.5
+        M6,15.5 H14 M17.5,15.5 A1,1 0 1 0 17.51,15.5 Z
+    </Geometry>
+
+    <!-- 螢幕 / 面板 -->
+    <Geometry x:Key="IconMonitor">
+        M3,5 A2,2 0 0 1 5,3 H19 A2,2 0 0 1 21,5 V14.5 A2,2 0 0 1 19,16.5 H5 A2,2 0 0 1 3,14.5 Z
+        M9,20.5 H15 M12,16.5 V20.5
+    </Geometry>
+
+    <!-- 電池 -->
+    <Geometry x:Key="IconBattery">
+        M3,8 A2,2 0 0 1 5,6 H17 A2,2 0 0 1 19,8 V16 A2,2 0 0 1 17,18 H5 A2,2 0 0 1 3,16 Z
+        M21,10 V14
+        M11.5,8.5 L9.2,12.2 H12 L10.5,15.5 L13.8,11.6 H11 Z
+    </Geometry>
+
+    <!-- 安全開機 Shield -->
+    <Geometry x:Key="IconShield">
+        M12,3 L4.5,6.2 V11.5 C4.5,16.2 7.7,19.8 12,21.2 C16.3,19.8 19.5,16.2 19.5,11.5 V6.2 Z
+        M8.8,12.1 L11.1,14.4 L15.5,9.8
+    </Geometry>
+
+    <!-- TPM 安全晶片 -->
+    <Geometry x:Key="IconChipLock">
+        M6,5 H18 A2,2 0 0 1 20,7 V17 A2,2 0 0 1 18,19 H6 A2,2 0 0 1 4,17 V7 A2,2 0 0 1 6,5 Z
+        M9.5,12 V10.5 A2.5,2.5 0 0 1 14.5,10.5 V12
+        M8.5,12 H15.5 V16 H8.5 Z
+    </Geometry>
+
+    <!-- 虛擬化 / 模擬支援 -->
+    <Geometry x:Key="IconLayers">
+        M12,3 L3,7.8 L12,12.6 L21,7.8 Z
+        M3,12.2 L12,17 L21,12.2
+        M3,16.4 L12,21.2 L21,16.4
+    </Geometry>
+
+    <!-- 核心隔離 Lock -->
+    <Geometry x:Key="IconLock">
+        M7,11 V8 A5,5 0 0 1 17,8 V11
+        M5,11 H19 A1.5,1.5 0 0 1 20.5,12.5 V19.5 A1.5,1.5 0 0 1 19,21 H5 A1.5,1.5 0 0 1 3.5,19.5 V12.5 A1.5,1.5 0 0 1 5,11 Z
+        M12,15 V17.5
+    </Geometry>
+
+    <!-- 溫度計 -->
+    <Geometry x:Key="IconThermometer">
+        M14,14.76 V5 A2,2 0 0 0 10,5 V14.76 A3.5,3.5 0 1 0 14,14.76 Z
+        M12,9 V16
+    </Geometry>
+
+    <!-- 重新整理 -->
+    <Geometry x:Key="IconRefresh">
+        M20,12 A8,8 0 1 1 17.65,6.35
+        M20,4 V8.5 H15.5
+    </Geometry>
+
+    <!-- 複製 -->
+    <Geometry x:Key="IconCopy">
+        M9,9 H19 A1.5,1.5 0 0 1 20.5,10.5 V19.5 A1.5,1.5 0 0 1 19,21 H9 A1.5,1.5 0 0 1 7.5,19.5 V10.5 A1.5,1.5 0 0 1 9,9 Z
+        M5,15 H4.5 A1.5,1.5 0 0 1 3,13.5 V4.5 A1.5,1.5 0 0 1 4.5,3 H13.5 A1.5,1.5 0 0 1 15,4.5 V5
+    </Geometry>
+
+    <!-- 匯出檔案 -->
+    <Geometry x:Key="IconExport">
+        M12,3 V14 M8,10 L12,14 L16,10
+        M4,16 V19 A2,2 0 0 0 6,21 H18 A2,2 0 0 0 20,19 V16
+    </Geometry>
+
+    <!-- 暫停 -->
+    <Geometry x:Key="IconPause">
+        M7,5 H10 V19 H7 Z M14,5 H17 V19 H14 Z
+    </Geometry>
+
+    <!-- 播放 / 繼續 -->
+    <Geometry x:Key="IconPlay">
+        M7,5 L19,12 L7,19 Z
+    </Geometry>
+
+    <!-- 警告 -->
+    <Geometry x:Key="IconWarning">
+        M12,3 L2.5,20 H21.5 Z
+        M12,9.5 V14 M12,17 V17.2
+    </Geometry>
+
+    <!-- 截圖相機 -->
+    <Geometry x:Key="IconCamera">
+        M4,8 A2,2 0 0 1 6,6 H8.2 L9.6,4 H14.4 L15.8,6 H18 A2,2 0 0 1 20,8 V18 A2,2 0 0 1 18,20 H6 A2,2 0 0 1 4,18 Z
+        M12,9.5 A3.5,3.5 0 1 0 12.01,9.5 Z
+    </Geometry>
+
+    <!-- 恢復原始位置與大小 -->
+    <Geometry x:Key="IconResetLayout">
+        M4,4 H10 V10 H4 Z
+        M14,4 H20 V10 H14 Z
+        M4,14 H10 V20 H4 Z
+        M14,14 H20 V20 H14 Z
+    </Geometry>
+
+    <!-- 下拉小箭頭 -->
+    <Geometry x:Key="IconChevronDown">
+        M6,9 L12,15 L18,9
+    </Geometry>
+
+    <!-- 自訂區域框選 -->
+    <Geometry x:Key="IconCrop">
+        M6,3 V17 A1,1 0 0 0 7,18 H21
+        M3,6 H17 A1,1 0 0 1 18,7 V21
+    </Geometry>
+
+    <!-- 全螢幕 -->
+    <Geometry x:Key="IconFullScreen">
+        M4,9 V4 H9 M15,4 H20 V9 M20,15 V20 H15 M9,20 H4 V15
+    </Geometry>
+
+    <!-- 目前視窗 -->
+    <Geometry x:Key="IconWindow">
+        M3,5 A2,2 0 0 1 5,3 H19 A2,2 0 0 1 21,5 V19 A2,2 0 0 1 19,21 H5 A2,2 0 0 1 3,19 Z
+        M3,8.5 H21
+    </Geometry>
+
+</ResourceDictionary>

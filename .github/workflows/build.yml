@@ -1,0 +1,36 @@
+name: Build PC QuickInspect
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build Release (net48 win-x64)
+        run: dotnet build PCQuickInspect.csproj -c Release -v minimal
+
+      - name: Package clean anti-AV portable folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "Release_Portable\libs" | Out-Null
+          Copy-Item "bin\Release\net48\PCQuickInspect.exe" "Release_Portable\電腦維修快檢_PCQuickInspect.exe" -Force
+          Copy-Item "bin\Release\net48\PCQuickInspect.exe.config" "Release_Portable\電腦維修快檢_PCQuickInspect.exe.config" -Force
+          Get-ChildItem "bin\Release\net48\*.dll" | Copy-Item -Destination "Release_Portable\libs" -Force
+          Compress-Archive -Path "Release_Portable\*" -DestinationPath "PCQuickInspect_Portable.zip" -Force
+
+      - name: Upload Portable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCQuickInspect_Portable
+          path: PCQuickInspect_Portable.zip
