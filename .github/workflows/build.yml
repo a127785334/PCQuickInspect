@@ -3,7 +3,11 @@ name: Build PC QuickInspect
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -17,20 +21,53 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Read version from csproj
+        id: meta
+        shell: pwsh
+        run: |
+          [xml]$csproj = Get-Content "PCQuickInspect.csproj"
+          $ver = ($csproj.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1)
+          if (-not $ver) { $ver = "0.0.0" }
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
       - name: Build Release (net48 win-x64)
         run: dotnet build PCQuickInspect.csproj -c Release -v minimal
 
       - name: Package clean anti-AV portable folder
         shell: pwsh
         run: |
+          $ver = "${{ steps.meta.outputs.version }}"
           New-Item -ItemType Directory -Force "Release_Portable\libs" | Out-Null
           Copy-Item "bin\Release\net48\PCQuickInspect.exe" "Release_Portable\電腦維修快檢_PCQuickInspect.exe" -Force
           Copy-Item "bin\Release\net48\PCQuickInspect.exe.config" "Release_Portable\電腦維修快檢_PCQuickInspect.exe.config" -Force
+          if (Test-Path "Assets\使用說明.txt") {
+            Copy-Item "Assets\使用說明.txt" "Release_Portable\使用說明.txt" -Force
+          }
           Get-ChildItem "bin\Release\net48\*.dll" | Copy-Item -Destination "Release_Portable\libs" -Force
-          Compress-Archive -Path "Release_Portable\*" -DestinationPath "PCQuickInspect_Portable.zip" -Force
+          $zipName = "PCQuickInspect_Portable_v$ver.zip"
+          Compress-Archive -Path "Release_Portable\*" -DestinationPath $zipName -Force
+          "zip_name=$zipName" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        id: pkg
 
       - name: Upload Portable Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PCQuickInspect_Portable
-          path: PCQuickInspect_Portable.zip
+          name: PCQuickInspect_Portable_v${{ steps.meta.outputs.version }}
+          path: ${{ steps.pkg.outputs.zip_name }}
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zip = "${{ steps.pkg.outputs.zip_name }}"
+          $exists = gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zip --clobber
+          } else {
+            gh release create $tag $zip `
+              --title "電腦維修快檢 PC QuickInspect $tag" `
+              --notes "繁體中文免安裝防誤報可攜版（Win10 / Win11 26H2）"
+          }
