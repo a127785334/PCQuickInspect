@@ -21,7 +21,7 @@ namespace PCQuickInspect.Services
         {
             var sb = new StringBuilder();
             sb.AppendLine("============================================================");
-            sb.AppendLine("            電腦維修快檢 PC QuickInspect 檢測報告");
+            sb.AppendLine("       SXPC-電腦硬體狀態監控 SXPC-PC QuickInspect 檢測報告");
             sb.AppendLine($"            檢測時間：{DateTime.Now:yyyy/MM/dd HH:mm:ss}");
             sb.AppendLine("============================================================");
             sb.AppendLine();

@@ -4,6 +4,8 @@ on:
   push:
     branches: [ main ]
     tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -38,8 +40,8 @@ jobs:
         run: |
           $ver = "${{ steps.meta.outputs.version }}"
           New-Item -ItemType Directory -Force "Release_Portable\libs" | Out-Null
-          Copy-Item "bin\Release\net48\PCQuickInspect.exe" "Release_Portable\電腦維修快檢_PCQuickInspect.exe" -Force
-          Copy-Item "bin\Release\net48\PCQuickInspect.exe.config" "Release_Portable\電腦維修快檢_PCQuickInspect.exe.config" -Force
+          Copy-Item "bin\Release\net48\PCQuickInspect.exe" "Release_Portable\SXPC-電腦硬體狀態監控.exe" -Force
+          Copy-Item "bin\Release\net48\PCQuickInspect.exe.config" "Release_Portable\SXPC-電腦硬體狀態監控.exe.config" -Force
           if (Test-Path "Assets\使用說明.txt") {
             Copy-Item "Assets\使用說明.txt" "Release_Portable\使用說明.txt" -Force
           }
@@ -68,6 +70,6 @@ jobs:
             gh release upload $tag $zip --clobber
           } else {
             gh release create $tag $zip `
-              --title "電腦維修快檢 PC QuickInspect $tag" `
+              --title "SXPC-電腦硬體狀態監控 SXPC-PC QuickInspect $tag" `
               --notes "繁體中文免安裝防誤報可攜版（Win10 / Win11 26H2）"
           }

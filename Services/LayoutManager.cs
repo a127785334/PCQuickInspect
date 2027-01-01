@@ -22,10 +22,13 @@ namespace PCQuickInspect.Services
         public double? WindowLeft { get; set; }
         public double? WindowTop { get; set; }
         public bool IsMaximized { get; set; }
+        public bool? ShowPromoQr { get; set; }
+        public bool? CleanScreenshotMode { get; set; }
+        public HashSet<string> HiddenCards { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, CardRect> Cards { get; } = new Dictionary<string, CardRect>(StringComparer.OrdinalIgnoreCase);
     }
 
-    /// <summary>輕量儲存與讀取使用者的卡片位置、大小與視窗配置（不依賴外部套件）</summary>
+    /// <summary>輕量儲存與讀取使用者的卡片位置、大小、隱藏狀態與視窗配置（不依賴外部套件）</summary>
     internal static class LayoutManager
     {
         private static string LayoutFilePath =>
@@ -46,7 +49,7 @@ namespace PCQuickInspect.Services
                 {
                     string line = raw.Trim();
                     if (string.IsNullOrEmpty(line) || line.StartsWith("#")) continue;
-                    var parts = line.Split('=');
+                    var parts = line.Split(new[] { '=' }, 2);
                     if (parts.Length != 2) continue;
                     string key = parts[0].Trim();
                     string val = parts[1].Trim();
@@ -65,6 +68,23 @@ namespace PCQuickInspect.Services
                             layout.IsMaximized = v[4] == "1";
                         }
                     }
+                    else if (key == "HIDDEN")
+                    {
+                        foreach (var id in val.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            string trimmed = id.Trim();
+                            if (!string.IsNullOrEmpty(trimmed))
+                                layout.HiddenCards.Add(trimmed);
+                        }
+                    }
+                    else if (key == "PROMO_QR")
+                    {
+                        layout.ShowPromoQr = val != "0";
+                    }
+                    else if (key == "CLEAN_SHOT")
+                    {
+                        layout.CleanScreenshotMode = val != "0";
+                    }
                     else if (key.StartsWith("CARD:"))
                     {
                         string id = key.Substring(5);
@@ -78,7 +98,7 @@ namespace PCQuickInspect.Services
                         }
                     }
                 }
-                return layout.Cards.Count > 0 ? layout : null;
+                return (layout.Cards.Count > 0 || layout.HiddenCards.Count > 0 || layout.ShowPromoQr.HasValue) ? layout : null;
             }
             catch { return null; }
         }
@@ -90,7 +110,7 @@ namespace PCQuickInspect.Services
                 string path = LayoutFilePath;
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 var sb = new StringBuilder();
-                sb.AppendLine("# PCQuickInspect Layout");
+                sb.AppendLine("# SXPC-PC QuickInspect Layout");
                 if (layout.WindowLeft.HasValue && layout.WindowTop.HasValue &&
                     layout.WindowWidth.HasValue && layout.WindowHeight.HasValue)
                 {
@@ -100,6 +120,13 @@ namespace PCQuickInspect.Services
                         layout.WindowWidth.Value, layout.WindowHeight.Value,
                         layout.IsMaximized ? 1 : 0));
                 }
+                if (layout.ShowPromoQr.HasValue)
+                    sb.AppendLine("PROMO_QR=" + (layout.ShowPromoQr.Value ? "1" : "0"));
+                if (layout.CleanScreenshotMode.HasValue)
+                    sb.AppendLine("CLEAN_SHOT=" + (layout.CleanScreenshotMode.Value ? "1" : "0"));
+                if (layout.HiddenCards.Count > 0)
+                    sb.AppendLine("HIDDEN=" + string.Join(",", layout.HiddenCards));
+
                 foreach (var kv in layout.Cards)
                 {
                     var r = kv.Value;

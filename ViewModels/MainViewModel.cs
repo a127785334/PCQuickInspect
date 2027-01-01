@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using PCQuickInspect.Models;
@@ -262,6 +264,45 @@ namespace PCQuickInspect.ViewModels
 
         private bool _saveScreenshotToDesktop = true;
         public bool SaveScreenshotToDesktop { get => _saveScreenshotToDesktop; set => Set(ref _saveScreenshotToDesktop, value); }
+
+        private bool _showPromoQr = true;
+        public bool ShowPromoQr { get => _showPromoQr; set => Set(ref _showPromoQr, value); }
+
+        private bool _cleanScreenshotMode = true;
+        public bool CleanScreenshotMode { get => _cleanScreenshotMode; set => Set(ref _cleanScreenshotMode, value); }
+
+        private bool _isScreenshotCleanActive;
+        public bool IsScreenshotCleanActive { get => _isScreenshotCleanActive; set => Set(ref _isScreenshotCleanActive, value); }
+
+        private ImageSource _promoQrImage;
+        public ImageSource PromoQrImage => _promoQrImage ?? (_promoQrImage = LoadPromoQrImage());
+
+        private static ImageSource LoadPromoQrImage()
+        {
+            try
+            {
+                string extPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sxpc_qr.png");
+                if (File.Exists(extPath))
+                {
+                    var extBmp = new BitmapImage();
+                    extBmp.BeginInit();
+                    extBmp.CacheOption = BitmapCacheOption.OnLoad;
+                    extBmp.UriSource = new Uri(extPath, UriKind.Absolute);
+                    extBmp.EndInit();
+                    extBmp.Freeze();
+                    return extBmp;
+                }
+            }
+            catch { }
+
+            try
+            {
+                var resBmp = new BitmapImage(new Uri("pack://application:,,,/Assets/sxpc_qr.png", UriKind.Absolute));
+                resBmp.Freeze();
+                return resBmp;
+            }
+            catch { return null; }
+        }
 
         public void RestartAsAdmin()
         {

@@ -47,8 +47,12 @@ namespace PCQuickInspect.Services
 
                 if (header != null && header.ActualWidth > 0 && header.ActualHeight > 0)
                 {
+                    var headerBg = new SolidColorBrush(Color.FromRgb(0x0E, 0x17, 0x2A));
+                    dc.DrawRectangle(headerBg, null, new Rect(0, 0, contentW, header.ActualHeight));
                     var hb = new VisualBrush(header) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top };
-                    dc.DrawRectangle(hb, null, new Rect(0, 0, contentW, header.ActualHeight));
+                    dc.DrawRectangle(hb, null, new Rect(0, 0, header.ActualWidth, header.ActualHeight));
+                    var borderBrush = new SolidColorBrush(Color.FromRgb(0x1D, 0x2D, 0x4E));
+                    dc.DrawRectangle(borderBrush, null, new Rect(0, header.ActualHeight - 1, contentW, 1));
                 }
 
                 double leftPad = Math.Max(20, (contentW - dashboardCanvas.ActualWidth) / 2.0);
@@ -145,7 +149,7 @@ namespace PCQuickInspect.Services
                 string safeName = string.IsNullOrWhiteSpace(computerName) ? "PC" : computerName;
                 foreach (var c in Path.GetInvalidFileNameChars()) safeName = safeName.Replace(c, '_');
                 string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-                string fileName = $"電腦檢測截圖_{safeName}_{modeTag}_{DateTime.Now:yyyyMMdd_HHmmss}.png";
+                string fileName = $"SXPC檢測截圖_{safeName}_{modeTag}_{DateTime.Now:yyyyMMdd_HHmmss}.png";
                 fullPath = Path.Combine(desktop, fileName);
 
                 var encoder = new PngBitmapEncoder();

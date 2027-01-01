@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 
 namespace PCQuickInspect
@@ -13,7 +13,7 @@ namespace PCQuickInspect
                 args.Handled = true;
                 MessageBox.Show(
                     "讀取部分硬體資訊時發生未預期的錯誤：\n" + args.Exception.Message,
-                    "電腦維修快檢",
+                    "SXPC-電腦硬體狀態監控",
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning);
             };

@@ -1,6 +1,6 @@
-# 電腦維修快檢 PC QuickInspect
+# SXPC-電腦硬體狀態監控 SXPC-PC QuickInspect
 
-專為電腦維修人員打造的 Windows 10 / Windows 11 (含 26H2) 繁體中文硬體檢測與即時監控工具。
+專為電腦維修與二手主機／筆電賣場打造的 Windows 10 / Windows 11 (含 26H2) 繁體中文硬體檢測、賣場自動排版與即時監控工具。
 
 ## 同步備份架構（GitHub + Google Drive 雙向方便更新）
 
@@ -9,13 +9,13 @@
 ```text
 PCQuickInspect_電腦維修快檢/
 ├── Release_Portable/                     ← 免解壓、可直接複製到隨身碟或雙擊執行的最新版本
-│   ├── 電腦維修快檢_PCQuickInspect.exe
-│   ├── 電腦維修快檢_PCQuickInspect.exe.config
+│   ├── SXPC-電腦硬體狀態監控.exe
+│   ├── SXPC-電腦硬體狀態監控.exe.config
 │   ├── 使用說明.txt
 │   └── libs/                             ← 相依 DLL
 ├── Source/                               ← 最新完整程式碼（對應 GitHub main）
-├── PCQuickInspect_Portable_v1.2.1.zip    ← 可攜版壓縮檔（方便網頁單鍵下載）
-├── PCQuickInspect_Source_v1.2.1.zip      ← 原始碼壓縮檔快照
+├── PCQuickInspect_Portable_v1.3.0.zip    ← 可攜版壓縮檔（方便網頁單鍵下載）
+├── PCQuickInspect_Source_v1.3.0.zip      ← 原始碼壓縮檔快照
 └── README.md
 ```
 

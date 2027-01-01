@@ -39,8 +39,8 @@ $libs = Join-Path $out "libs"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory -Force $libs | Out-Null
 
-Copy-Item (Join-Path $src "PCQuickInspect.exe") (Join-Path $out "電腦維修快檢_PCQuickInspect.exe") -Force
-Copy-Item (Join-Path $src "PCQuickInspect.exe.config") (Join-Path $out "電腦維修快檢_PCQuickInspect.exe.config") -Force
+Copy-Item (Join-Path $src "PCQuickInspect.exe") (Join-Path $out "SXPC-電腦硬體狀態監控.exe") -Force
+Copy-Item (Join-Path $src "PCQuickInspect.exe.config") (Join-Path $out "SXPC-電腦硬體狀態監控.exe.config") -Force
 $guide = Join-Path $root "Assets\使用說明.txt"
 if (Test-Path $guide) {
     Copy-Item $guide (Join-Path $out "使用說明.txt") -Force

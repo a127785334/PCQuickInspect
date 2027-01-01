@@ -160,4 +160,59 @@
         M3,8.5 H21
     </Geometry>
 
+    <!-- 關閉 X -->
+    <Geometry x:Key="IconClose">
+        M6,6 L18,18 M18,6 L6,18
+    </Geometry>
+
+    <!-- 自動排版 -->
+    <Geometry x:Key="IconAutoLayout">
+        M3,4 H10 V11 H3 Z
+        M13,4 H21 V8 H13 Z
+        M13,11 H21 V20 H13 Z
+        M3,14 H10 V20 H3 Z
+    </Geometry>
+
+    <!-- 智慧偵測 / 星星 -->
+    <Geometry x:Key="IconSparkle">
+        M12,3 L14.2,9.8 L21,12 L14.2,14.2 L12,21 L9.8,14.2 L3,12 L9.8,9.8 Z
+    </Geometry>
+
+    <!-- 桌機主機 -->
+    <Geometry x:Key="IconDesktop">
+        M5,3 H19 A1.5,1.5 0 0 1 20.5,4.5 V19.5 A1.5,1.5 0 0 1 19,21 H5 A1.5,1.5 0 0 1 3.5,19.5 V4.5 A1.5,1.5 0 0 1 5,3 Z
+        M7,7 H17 M7,10.5 H17 M15.5,16.5 A1,1 0 1 0 15.51,16.5 Z
+    </Geometry>
+
+    <!-- 筆電 -->
+    <Geometry x:Key="IconLaptop">
+        M4,5 A1.5,1.5 0 0 1 5.5,3.5 H18.5 A1.5,1.5 0 0 1 20,5 V15 H4 Z
+        M2,15 H22 L20.5,19 H3.5 Z
+    </Geometry>
+
+    <!-- 方圖 1:1 / 4:3 -->
+    <Geometry x:Key="IconSquareGrid">
+        M4,4 H20 V20 H4 Z
+        M12,4 V20 M4,11 H20
+    </Geometry>
+
+    <!-- 寬版三欄 16:9 -->
+    <Geometry x:Key="IconWideGrid">
+        M2,5 H22 V19 H2 Z
+        M8.6,5 V19 M15.4,5 V19
+    </Geometry>
+
+    <!-- 顯示/隱藏眼睛 -->
+    <Geometry x:Key="IconEye">
+        M2,12 C4.8,7 8.2,5 12,5 C15.8,5 19.2,7 22,12 C19.2,17 15.8,19 12,19 C8.2,19 4.8,17 2,12 Z
+        M12,9 A3,3 0 1 0 12.01,9 Z
+    </Geometry>
+
+    <!-- QR Code 圖示 -->
+    <Geometry x:Key="IconQr">
+        M3,3 H9 V9 H3 Z M15,3 H21 V9 H15 Z M3,15 H9 V21 H3 Z
+        M15,15 H17 V17 H15 Z M19,15 H21 V17 H19 Z M15,19 H17 V21 H15 Z M19,19 H21 V21 H19 Z
+        M11,5 H13 M11,9 H13 M11,13 H15 M5,11 H9
+    </Geometry>
+
 </ResourceDictionary>
