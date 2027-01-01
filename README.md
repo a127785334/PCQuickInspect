@@ -1,63 +1,78 @@
-# SXPC-電腦硬體狀態監控 SXPC-PC QuickInspect
+# SXPC-電腦硬體狀態監控（PC QuickInspect）
 
-專為電腦維修與二手主機／筆電賣場打造的 Windows 10 / Windows 11 (含 26H2) 繁體中文硬體檢測、賣場自動排版與即時監控工具。
+專為 Windows 10 / Windows 11（含 24H2 / 25H2 / 26H2）64 位元環境打造的免安裝硬體規格檢測與即時狀態監控工具。採用原生 WPF 深色儀表板介面與純淨可攜結構，啟動即可快速檢視整機硬體規格、即時溫度與負載、SSD 與筆電電池健康度，並提供彈性排版、一鍵截圖與檢測報告匯出功能。
 
-## 同步備份架構（GitHub + Google Drive 雙向方便更新）
+## 核心檢測與即時監控功能
 
-本專案同時維護於 **GitHub 私有倉庫**（完整版本控管＋雲端自動編譯）與 **Google Drive 雲端資料夾**（`PCQuickInspect_電腦維修快檢`，含可直接執行的可攜版與完整程式碼）：
+### 1. 頂部即時狀態總覽（KPI 卡片）
+- **每 2 秒即時更新**：同步監測 CPU 溫度／負載、顯示卡溫度／負載、記憶體容量／通道模式／頻率／CL 延遲，以及儲存裝置最高溫與最低健康度。
+- **狀態分級色標**：依溫度與健康度自動顯示正常、偏高與異常色標，方便快速判讀。
+- **即時控制**：支援一鍵暫停／繼續監控，以及隨時手動重新完整掃描硬體與感測器。
 
-```text
-PCQuickInspect_電腦維修快檢/
-├── Release_Portable/                     ← 免解壓、可直接複製到隨身碟或雙擊執行的最新版本
-│   ├── SXPC-電腦硬體狀態監控.exe
-│   ├── SXPC-電腦硬體狀態監控.exe.config
-│   ├── 使用說明.txt
-│   └── libs/                             ← 相依 DLL
-├── Source/                               ← 最新完整程式碼（對應 GitHub main）
-├── PCQuickInspect_Portable_v1.3.0.zip    ← 可攜版壓縮檔（方便網頁單鍵下載）
-├── PCQuickInspect_Source_v1.3.0.zip      ← 原始碼壓縮檔快照
-└── README.md
-```
+### 2. 詳細硬體規格與健康度檢測
+- **處理器（CPU）**：顯示完整型號、實體核心／執行緒數、目前時脈與基礎時脈、腳位、L2 / L3 快取、封裝功耗（W）、即時溫度與感測器來源（支援 PawnIO 與 ACPI 熱感測器備援），以及即時負載進度條。
+- **記憶體（RAM）與 SPD 時序解析**：顯示總容量、可用容量、記憶體世代、已用插槽數、通道模式判斷（單／雙／四通道）、運作頻率與實際時脈；支援透過 SMBus 讀取 SPD 解析 JEDEC / XMP / EXPO 與目前 CL 延遲，並逐條列出插槽、容量、廠牌、料號、溫度與組態。
+- **儲存裝置（SSD / HDD）**：自動辨識 NVMe / SATA / USB 磁碟，列出型號、容量、韌體版本、序號、SMART 狀態、即時溫度、健康度百分比與進度條、總寫入量（TBW / GB）與通電時間。
+- **主機板與 BIOS / 系統資訊**：顯示主機板廠牌型號、BIOS 版本／廠商／發佈日期與開機模式（UEFI / Legacy）、整機型號與機型類型（桌機／筆電）、Windows 版本與組建號、系統安裝日期與架構。
+- **安全與模擬器虛擬化狀態**：一次檢視 **安全開機（Secure Boot）**、**信賴平台模組（TPM 2.0 與韌體版本）**、**硬體虛擬化／模擬器支援（Intel VT-x / AMD-V / Hyper-V / WSL2）** 與 **核心隔離／記憶體完整性（VBS / HVCI）**。
+- **顯示卡與驅動程式（GPU）**：自動區分獨顯與內顯，顯示顯示卡型號、友善驅動版本號與完整驅動版號、驅動日期、VRAM 容量、即時核心溫度、熱點溫度、負載率與輸出解析度／更新率。
+- **螢幕與筆電面板資訊（EDID）**：解析外接螢幕與筆電內建面板 EDID，顯示面板型號、面板代碼、製造商、螢幕尺寸、解析度、連接介面與出廠週期。
+- **筆電電池與耗損狀態**：顯示電池名稱、製造商、化學類型、循環次數、設計容量、目前滿充容量、即時電量與充放電狀態，以及電池耗損百分比與剩餘健康度進度條。
 
-## 之後修改與同步更新方式
+## 介面排版、截圖與報告功能
 
-### 方式一：Windows 一鍵編譯＋同時同步 GitHub 與 Google Drive（最推薦）
-1. 在家或公司電腦先 `git clone https://github.com/a127785334/PCQuickInspect.git`（並安裝 **Google Drive 電腦版**）。
-2. 修改程式碼前先 `git pull` 取得最新版本。
-3. 修改完成後，直接雙擊根目錄的 **`Sync_All.bat`**（或執行 `.\sync.ps1`）：
-   - 自動呼叫 `build.ps1` 編譯 Release 執行檔並打包 `Release_Portable\`（沒裝 .NET 8 SDK 也會自動下載免安裝版）。
-   - 自動產生最新的 `PCQuickInspect_Portable_v<版本>.zip` 與 `PCQuickInspect_Source_v<版本>.zip`。
-   - 自動 `git commit` 並推送到 **GitHub**（觸發 GitHub Actions 雲端建置）。
-   - 自動偵測本機 Google Drive 掛載路徑，將 `Source\`、`Release_Portable\`、`README.md` 與兩份 `.zip` 鏡像同步到 **`PCQuickInspect_電腦維修快檢`**。
-4. 若有升級 `PCQuickInspect.csproj` 的 `<Version>` 並要順便發布 GitHub Release，執行：
-   ```powershell
-   .\sync.ps1 -CommitMessage "feat: 升級至 v1.2.2" -TagRelease
-   ```
-   推送 `v1.2.2` 標籤後，GitHub Actions 會自動編譯並上架至 GitHub Releases。
+### 自由排版與自動排版方案（「自動排版 ▾」）
+- **自由拖曳與自動縮放**：所有儀表板卡片皆可自由拖曳調整位置，拖曳邊緣或右下角縮放時內部文字與版面會自動等比縮放，避免內容截斷。
+- **獨立開關卡片**：8 張詳細規格卡片支援點擊標題後方 `×` 單獨隱藏，也可於選單中個別重新顯示；頂部 4 張核心 KPI 小卡為固定顯示項目。所有視窗尺寸、卡片位置與隱藏狀態會自動記憶。
+- **內建多種自動排版模式**：
+  - **智慧偵測**：自動判斷目前為桌機或筆電並套用對應排版配置。
+  - **依自訂方塊大小排滿視窗**：保留使用者已調整的方塊寬高，透過智慧填縫排列鋪滿目前視窗。
+  - **依目前視窗大小自動鋪滿（預設）**：依目前視窗可見寬高自動計算欄數與卡片尺寸，單頁免捲動完整呈現。
+  - **桌機精簡模式**：自動隱藏電池、螢幕與安全虛擬化方塊，聚焦核心硬體與硬碟健康度。
+  - **筆電精選模式**：重點配置電池健康度與螢幕面板資訊，隱藏安全虛擬化方塊。
+  - **方圖比例排版（1:1 / 4:3）**：固定雙欄緊湊排版，適合輸出清晰方圖檢視。
+  - **寬版三欄總覽（16:9）**：固定三欄橫向排版，大幅縮短高度，一張橫圖即可完整瀏覽所有規格。
+  - **恢復預設排版**：一鍵還原所有方塊顯示與原始預設位置及大小。
 
-### 方式二：只用 Google Drive 電腦版同步開發（免設定 Git）
-1. 在家與公司電腦安裝 **Google Drive 電腦版（Google Drive for Desktop）**，登入同一個 Google 帳號。
-2. 直接開啟雲端硬碟裡的 `PCQuickInspect_電腦維修快檢\Source` 資料夾修改程式碼。
-3. 修改完成後雙擊 `Build_Release.bat` 或 `Sync_All.bat -SkipGitHub`，即可更新 `Release_Portable\` 與壓縮檔並由 Google Drive 自動同步。
+### 多模式截圖與淨化輸出（「截圖 ▾」）
+- **四種截圖模式**：支援 **完整檢測畫面（全部可見卡片長圖）**、**自訂區域框選截圖**、**目前軟體視窗** 與 **全螢幕截圖**。
+- **快速分享與存檔**：截圖自動複製到剪貼簿，並可選擇是否同時儲存 PNG 圖檔至桌面。
+- **截圖淨化模式（預設開啟）**：截圖時自動暫時隱藏頂部操作按鈕列、卡片關閉按鈕與右下角縮放標記，產出更乾淨俐落的規格總覽圖。
 
-### 方式三：透過 Antigravity / 指令列同步至 Google Drive
-在已登入 `gdrive` CLI 與 `gh` CLI 的環境（例如 Antigravity 專案對話）中，直接執行：
-```bash
-python3 scripts/sync_gdrive.py --from-github-release
-```
-即可自動抓取 GitHub Release 最新可攜版執行檔，連同本機程式碼、展開資料夾與壓縮檔一併原地更新至 Google Drive（保留原本的分享連結與檔案 ID）。
+### 檢測報告與高 DPI 支援
+- **一鍵複製／匯出報告**：可將完整繁體中文硬體檢測報告複製至剪貼簿，或匯出為 `.txt` 純文字檔案。
+- **小螢幕與高 DPI 自適應**：啟動與跨螢幕切換縮放比例（100% / 125% / 150% / 175%）時自動偵測工作區並限縮置中，確保小螢幕筆電（如 1366×768）視窗標題列與操作列完整顯示不被裁切。
+- **現代化感測器驅動整合**：內建 `LibreHardwareMonitorLib 0.9.6`，相容 Windows 11 26H2 與 HVCI 安全核心隔離環境下的官方簽章 PawnIO 驅動，未安裝時可於提示列透過系統內建 `winget` 一鍵安裝。
+
+## 系統需求與使用方式
+
+- **作業系統**：Windows 10 (1903+) / Windows 11（含 24H2 / 25H2 / 26H2）64 位元
+- **執行環境**：Windows 內建 .NET Framework 4.8（免安裝額外執行階段）
+- **執行方式**：
+  1. 前往本倉庫的 [Releases](https://github.com/a127785334/SXPC-PCQuickInspect/releases) 下載最新可攜版壓縮檔並完整解壓縮。
+  2. 保持 `SXPC-電腦硬體狀態監控.exe`、`SXPC-電腦硬體狀態監控.exe.config` 與 `libs\` 資料夾位於同一目錄，雙擊執行檔即可啟動。
+  3. 建議以**系統管理員身分**執行並安裝 PawnIO 驅動，以取得完整 CPU 溫度、記憶體 SPD 時序與 SSD SMART 健康度資訊。
+
+## 從原始碼建置
+
+- **Windows 一鍵建置**：雙擊根目錄的 `Build_Release.bat`（或執行 `.\build.ps1`），若本機未安裝 .NET 8 SDK 腳本將自動下載免安裝版並輸出可攜版至 `Release_Portable\`。
+- **指令列建置**：
+  ```powershell
+  dotnet build PCQuickInspect.csproj -c Release
+  ```
 
 ## 專案結構
-- `MainWindow.xaml` / `MainWindow.xaml.cs`：主儀表板、12 張可拖曳自動縮放卡片、截圖下拉選單、小螢幕自適應
-- `Controls/DraggableCard.cs`：卡片拖曳移動與內容自動縮放元件
+
+- `MainWindow.xaml` / `MainWindow.xaml.cs`：主儀表板介面、自動排版引擎、截圖控制與高 DPI 自適應
+- `Controls/DraggableCard.cs`：可自由拖曳、縮放與內容自動等比縮放卡片元件
 - `Controls/RegionCaptureWindow.cs`：全螢幕半透明自訂區域框選截圖視窗
-- `Services/SystemCollector.cs`：CPU、記憶體通道、GPU 驅動、磁碟、BIOS、安全開機 / TPM / 虛擬化、電池偵測
-- `Services/HardwareMonitorService.cs`：LibreHardwareMonitorLib 0.9.6 (PawnIO) 即時溫度、健康度與感測器整合
+- `ViewModels/MainViewModel.cs`：即時感測器輪詢、資料繫結與報告匯出邏輯
+- `Services/SystemCollector.cs`：CPU、記憶體通道、GPU 驅動、磁碟、BIOS、安全開機 / TPM / 虛擬化與電池偵測
+- `Services/HardwareMonitorService.cs`：LibreHardwareMonitorLib 0.9.6（PawnIO）即時溫度、負載與健康度感測器整合
 - `Services/SpdReader.cs`：DDR4 / DDR5 SMBus SPD（JEDEC / XMP / EXPO）CL 時序解析
-- `Services/MonitorCollector.cs`：螢幕 / 筆電面板 EDID 型號與規格解析
-- `Services/ScreenshotHelper.cs`：四種截圖模式（完整長圖 / 自訂區域 / 目前視窗 / 全螢幕）
-- `Services/LayoutManager.cs`：視窗與卡片自訂排版記憶
-- `Build_Release.bat` / `build.ps1`：一鍵自動建置與打包腳本
-- `Sync_All.bat` / `sync.ps1`：Windows 一鍵建置＋同步 GitHub 與 Google Drive 腳本
-- `scripts/sync_gdrive.py`：跨平台 / Antigravity 同步程式碼與執行檔至 Google Drive 腳本
-- `.github/workflows/build.yml`：GitHub Actions Windows 雲端自動編譯與 Tag 自動發布 Release
+- `Services/MonitorCollector.cs`：螢幕與筆電面板 EDID 型號與規格解析
+- `Services/ScreenshotHelper.cs`：四種截圖模式與 PNG 輸出
+- `Services/LayoutManager.cs`：視窗、卡片位置與顯示狀態記憶
+- `Services/ReportBuilder.cs`：繁體中文純文字檢測報告產生器
+- `Build_Release.bat` / `build.ps1`：Windows 自動建置與可攜版打包腳本
+- `.github/workflows/build.yml`：GitHub Actions Windows 自動編譯與 Release 打包流程
