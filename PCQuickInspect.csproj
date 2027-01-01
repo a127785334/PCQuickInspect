@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -12,13 +12,13 @@
     <RootNamespace>PCQuickInspect</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Product>電腦維修快檢 PC QuickInspect</Product>
-    <AssemblyTitle>電腦維修快檢</AssemblyTitle>
-    <Description>電腦維修硬體檢測、即時溫度與健康度觀測工具</Description>
-    <Company>PC QuickInspect</Company>
-    <Version>1.2.1</Version>
-    <FileVersion>1.2.1.0</FileVersion>
-    <Copyright>© 2026 PC QuickInspect</Copyright>
+    <Product>SXPC-電腦硬體狀態監控 SXPC-PC QuickInspect</Product>
+    <AssemblyTitle>SXPC-電腦硬體狀態監控</AssemblyTitle>
+    <Description>SXPC 電腦硬體狀態監控、即時溫度與健康度觀測工具</Description>
+    <Company>SXPC</Company>
+    <Version>1.3.0</Version>
+    <FileVersion>1.3.0.0</FileVersion>
+    <Copyright>© 2027 SXPC</Copyright>
     <NeutralLanguage>zh-Hant</NeutralLanguage>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
@@ -41,6 +41,7 @@
   <ItemGroup>
     <Resource Include="Assets\app_icon.png" />
     <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\sxpc_qr.png" />
   </ItemGroup>
 
 </Project>

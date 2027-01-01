@@ -8,8 +8,18 @@ obj/
 *.sln.docstates
 *.pdb
 
-# 可攜版輸出（執行 Build_Release.bat 即可重新產生）
+# 可攜版輸出與打包壓縮檔（執行 Build_Release.bat / Sync_All.bat 即可重新產生）
 Release_Portable/
+dist_packages/
+PCQuickInspect_Portable*.zip
+PCQuickInspect_Source*.zip
+
+# 本機同步路徑設定（每台電腦不同，不進版控）
+.gdrive_path.local
+
+# Python 暫存
+__pycache__/
+*.pyc
 
 # Windows 系統雜檔
 Thumbs.db

@@ -42,11 +42,15 @@ namespace PCQuickInspect.Controls
         public static readonly DependencyProperty CardCornerRadiusProperty =
             DependencyProperty.Register(nameof(CardCornerRadius), typeof(CornerRadius), typeof(DraggableCard), new PropertyMetadata(new CornerRadius(14)));
 
+        public static readonly DependencyProperty IsScreenshotModeProperty =
+            DependencyProperty.Register(nameof(IsScreenshotMode), typeof(bool), typeof(DraggableCard), new PropertyMetadata(false));
+
         public string CardId { get => (string)GetValue(CardIdProperty); set => SetValue(CardIdProperty, value); }
         public bool IsInteracting { get => (bool)GetValue(IsInteractingProperty); private set => SetValue(IsInteractingProperty, value); }
         public double ContentScale { get => (double)GetValue(ContentScaleProperty); private set => SetValue(ContentScaleProperty, value); }
         public Thickness CardPadding { get => (Thickness)GetValue(CardPaddingProperty); set => SetValue(CardPaddingProperty, value); }
         public CornerRadius CardCornerRadius { get => (CornerRadius)GetValue(CardCornerRadiusProperty); set => SetValue(CardCornerRadiusProperty, value); }
+        public bool IsScreenshotMode { get => (bool)GetValue(IsScreenshotModeProperty); set => SetValue(IsScreenshotModeProperty, value); }
 
         /// <summary>在基準視窗寬度座標系中的位置與大小</summary>
         public double DesignLeft { get; set; }

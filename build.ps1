@@ -1,4 +1,4 @@
-﻿# 電腦維修快檢 PC QuickInspect — 一鍵建置與打包腳本（在家 / 公司電腦皆可直接使用）
+# 電腦維修快檢 PC QuickInspect — 一鍵建置與打包腳本（在家 / 公司電腦皆可直接使用）
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 
@@ -39,8 +39,12 @@ $libs = Join-Path $out "libs"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory -Force $libs | Out-Null
 
-Copy-Item (Join-Path $src "PCQuickInspect.exe") (Join-Path $out "電腦維修快檢_PCQuickInspect.exe") -Force
-Copy-Item (Join-Path $src "PCQuickInspect.exe.config") (Join-Path $out "電腦維修快檢_PCQuickInspect.exe.config") -Force
+Copy-Item (Join-Path $src "PCQuickInspect.exe") (Join-Path $out "SXPC-電腦硬體狀態監控.exe") -Force
+Copy-Item (Join-Path $src "PCQuickInspect.exe.config") (Join-Path $out "SXPC-電腦硬體狀態監控.exe.config") -Force
+$guide = Join-Path $root "Assets\使用說明.txt"
+if (Test-Path $guide) {
+    Copy-Item $guide (Join-Path $out "使用說明.txt") -Force
+}
 Get-ChildItem (Join-Path $src "*.dll") | Copy-Item -Destination $libs -Force
 
 Write-Host ""
